@@ -68,7 +68,7 @@ claude mcp add --transport http -s user cerebro https://<deploy>/mcp --header "A
 
 - A busca por palavra ignora acentos e aproxima plurais por prefixo, mas não tem radicalização de português. A busca por significado compensa.
 - Só os primeiros ~50 mil caracteres de uma nota entram na busca.
-- Vetores novos levam alguns segundos para aparecer; a busca por palavra é imediata.
+- Vetores novos podem levar mais de um minuto para aparecer na busca por significado; a busca por palavra é imediata.
 
 ## Desenvolvimento
 

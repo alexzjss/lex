@@ -80,6 +80,20 @@ Use a sua URL e o token do `claude-code`. O teste cria uma nota e a arquiva no f
 CEREBRO_URL=https://cerebro.<seu-usuario>.workers.dev CEREBRO_TOKEN=<token> npm run smoke
 ```
 
+No Prompt de Comando do Windows, defina as variáveis antes, uma por vez, sem `<` e `>`:
+
+```bat
+set "CEREBRO_URL=https://cerebro.SEU-USUARIO.workers.dev"
+```
+
+```bat
+set "CEREBRO_TOKEN=SEU-TOKEN"
+```
+
+```bat
+npm run smoke
+```
+
 Se tudo der `ok`, conecte os clientes como está no [README](README.md#conectar-os-clientes).
 
 ## Depois
