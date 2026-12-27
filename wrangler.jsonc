@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cerebro",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "GITHUB_REPO": "alexzjss/cerebro",
+    "GITHUB_BRANCH": "main"
+  },
+  "ai": { "binding": "AI" },
+  "vectorize": [{ "binding": "VECTORS", "index_name": "cerebro" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cerebro",
+      // Troque pelo id que `npx wrangler d1 create cerebro` imprimir (SETUP.md, passo 3).
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
