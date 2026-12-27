@@ -51,12 +51,16 @@ const find = async (query) => {
 };
 check("busca por palavra, sem acento", (await find("evasao")).found);
 let meaning;
-for (let i = 0; i < 12; i++) {
+const since = Date.now();
+// O Vectorize publica vetores novos com atraso, que pode passar de um minuto.
+console.log("...  esperando os vetores serem publicados (até 5 minutos)");
+do {
   meaning = await find("estudantes que abandonam os estudos");
   if (meaning.found) break;
-  await new Promise((r) => setTimeout(r, 5000)); // o Vectorize leva alguns segundos para publicar
-}
-check("busca por significado", meaning.found && !meaning.degraded, meaning.degraded ? "degradada: veja o Workers AI/Vectorize" : "");
+  await new Promise((r) => setTimeout(r, 10_000));
+} while (Date.now() - since < 300_000);
+const waited = `${Math.round((Date.now() - since) / 1000)} s`;
+check("busca por significado", meaning.found && !meaning.degraded, meaning.degraded ? "degradada: veja o Workers AI/Vectorize" : waited);
 
 const times = [];
 for (let i = 0; i < 20; i++) {
