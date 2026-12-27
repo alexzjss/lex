@@ -1,0 +1,5 @@
+# Só para rodar localmente: copie para .dev.vars. Em produção, use `npx wrangler secret put`.
+# Token fine-grained do GitHub, com Contents (read and write) apenas no repo de notas.
+GITHUB_TOKEN=
+# Conteúdo de clients.local.json, gerado por `npm run token`.
+CLIENTS=[]
