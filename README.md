@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/alexzjss/lex/actions/workflows/ci.yml"><img src="https://github.com/alexzjss/lex/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/MCP-9_tools-8b5cf6" alt="MCP com 9 tools">
+  <img src="https://img.shields.io/badge/MCP-9_tools-ea580c" alt="MCP com 9 tools">
   <img src="https://img.shields.io/badge/Cloudflare-Workers-f38020?logo=cloudflare&logoColor=white" alt="Cloudflare Workers">
   <img src="https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
 </p>
@@ -26,6 +26,7 @@ O que você conta para um agente, os outros também sabem. O **Cérebro** é um 
 ## Como funciona
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffedd5','primaryBorderColor':'#f97316','primaryTextColor':'#431407','lineColor':'#ea580c','actorBkg':'#ffedd5','actorBorder':'#f97316','actorTextColor':'#431407','actorLineColor':'#f97316','signalColor':'#ea580c','signalTextColor':'#ea580c','labelBoxBkgColor':'#ffedd5','labelBoxBorderColor':'#f97316','labelTextColor':'#431407','loopTextColor':'#ea580c','sequenceNumberColor':'#ffffff','clusterBkg':'transparent','clusterBorder':'#f97316','titleColor':'#ea580c','edgeLabelBackground':'#ffedd5'}}}%%
 flowchart LR
     CC([Claude Code]) & CW([Claude web]) & MU([Muse]) -- "MCP + Bearer" --> W{{"Worker /mcp"}}
     W <--> GH[("GitHub: notas<br/>fonte da verdade")]
@@ -36,9 +37,9 @@ flowchart LR
     end
     W -. "gera os vetores" .-> AI["Workers AI<br/>bge-m3"]
 
-    classDef agent fill:#ede9fe,stroke:#8b5cf6,color:#1e1b4b
-    classDef core fill:#8b5cf6,stroke:#6d28d9,color:#ffffff
-    classDef truth fill:#cffafe,stroke:#0891b2,color:#083344
+    classDef agent fill:#ffedd5,stroke:#f97316,color:#431407
+    classDef core fill:#f97316,stroke:#c2410c,color:#ffffff
+    classDef truth fill:#fef3c7,stroke:#d97706,color:#451a03
     classDef index fill:#f1f5f9,stroke:#64748b,color:#0f172a
     class CC,CW,MU agent
     class W core
@@ -51,6 +52,7 @@ O Git guarda a verdade; D1 e Vectorize são só um índice, que dá para reconst
 ### O caminho de uma escrita
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffedd5','primaryBorderColor':'#f97316','primaryTextColor':'#431407','lineColor':'#ea580c','actorBkg':'#ffedd5','actorBorder':'#f97316','actorTextColor':'#431407','actorLineColor':'#f97316','signalColor':'#ea580c','signalTextColor':'#ea580c','labelBoxBkgColor':'#ffedd5','labelBoxBorderColor':'#f97316','labelTextColor':'#431407','loopTextColor':'#ea580c','sequenceNumberColor':'#ffffff','clusterBkg':'transparent','clusterBorder':'#f97316','titleColor':'#ea580c','edgeLabelBackground':'#ffedd5'}}}%%
 sequenceDiagram
     autonumber
     participant A as Agente
@@ -75,6 +77,7 @@ O próprio GitHub faz o controle de concorrência, então não há lock. Se o Wo
 ### O caminho de uma busca
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffedd5','primaryBorderColor':'#f97316','primaryTextColor':'#431407','lineColor':'#ea580c','actorBkg':'#ffedd5','actorBorder':'#f97316','actorTextColor':'#431407','actorLineColor':'#f97316','signalColor':'#ea580c','signalTextColor':'#ea580c','labelBoxBkgColor':'#ffedd5','labelBoxBorderColor':'#f97316','labelTextColor':'#431407','loopTextColor':'#ea580c','sequenceNumberColor':'#ffffff','clusterBkg':'transparent','clusterBorder':'#f97316','titleColor':'#ea580c','edgeLabelBackground':'#ffedd5'}}}%%
 flowchart LR
     Q([search_brain]) --> S["sincroniza o índice<br/>com o último commit"]
     S --> K["por palavra<br/>FTS5 · até 50 trechos"]
@@ -82,7 +85,7 @@ flowchart LR
     K & V --> R["Reciprocal Rank Fusion"]
     R --> O([até 2 trechos por nota])
 
-    classDef io fill:#8b5cf6,stroke:#6d28d9,color:#ffffff
+    classDef io fill:#f97316,stroke:#c2410c,color:#ffffff
     classDef step fill:#f1f5f9,stroke:#64748b,color:#0f172a
     class Q,O io
     class S,K,V,R step
@@ -94,6 +97,7 @@ flowchart LR
 ### O que mora onde
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffedd5','primaryBorderColor':'#f97316','primaryTextColor':'#431407','lineColor':'#ea580c','actorBkg':'#ffedd5','actorBorder':'#f97316','actorTextColor':'#431407','actorLineColor':'#f97316','signalColor':'#ea580c','signalTextColor':'#ea580c','labelBoxBkgColor':'#ffedd5','labelBoxBorderColor':'#f97316','labelTextColor':'#431407','loopTextColor':'#ea580c','sequenceNumberColor':'#ffffff','clusterBkg':'transparent','clusterBorder':'#f97316','titleColor':'#ea580c','edgeLabelBackground':'#ffedd5'}}}%%
 flowchart LR
     R[("repo de notas")]
     R --> P["🔒 <b>Playbook</b><br/>contexto/ · skills/<br/><i>só admin altera</i>"]
@@ -101,7 +105,7 @@ flowchart LR
     R --> X["📦 <b>Arquivo</b><br/>arquivo/<br/><i>fora da busca padrão</i>"]
 
     classDef lock fill:#fee2e2,stroke:#dc2626,color:#450a0a
-    classDef mem fill:#ede9fe,stroke:#8b5cf6,color:#1e1b4b
+    classDef mem fill:#ffedd5,stroke:#f97316,color:#431407
     classDef old fill:#f1f5f9,stroke:#64748b,color:#0f172a
     class P lock
     class M mem
