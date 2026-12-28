@@ -47,7 +47,7 @@ claude mcp add --transport http -s user cerebro https://<deploy>/mcp --header "A
 
 **Claude web e celular:** em Customize > Connectors > Add custom connector, informe `https://<deploy>/mcp` e escolha autenticação por API key ou request header, com o header `Authorization` e o valor `Bearer <token>`. O plano grátis aceita um conector customizado. A tela varia; veja a [documentação](https://claude.com/docs/connectors/custom/remote-mcp).
 
-**Muse:** peça no chat para criar um Custom Connector para o servidor MCP `https://<deploy>/mcp`, com a chave no header `Authorization: Bearer`. Cole o token só no cofre de credenciais que ele abrir, nunca no chat. Se o primeiro teste der **403** com `error code: 1010`, a chave está certa: a Cloudflare bloqueou o User-Agent padrão do Python antes de chegar ao Cérebro (chave errada dá 401). Peça para enviar o header `User-Agent: cerebro-client/1.0`.
+**Muse:** peça no chat para criar um Custom Connector para o servidor MCP `https://<deploy>/mcp`, com a chave no header `Authorization: Bearer`. Cole o token só no cofre de credenciais que ele abrir, nunca no chat. Se o primeiro teste der **403** com `error code: 1010`, a Cloudflare bloqueou o User-Agent padrão do Python antes de o Cérebro olhar a chave. Peça para enviar o header `User-Agent: cerebro-client/1.0` e testar de novo; se aí vier 401, o problema é a chave.
 
 ## Segurança
 
